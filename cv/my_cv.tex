@@ -19,6 +19,8 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{fontawesome5}
+\usepackage{graphicx}
+\graphicspath{{logos/}}
 
 % ---------- Colors (same palette as the website) ----------
 \definecolor{ink}{HTML}{1F1E1B}     % body text
@@ -59,18 +61,32 @@
 \newcommand{\cvsep}{\hspace{0.9em}{\color{hair}\textbar}\hspace{0.9em}}
 \newcommand{\cvlink}[2]{\href{#1}{\color{ink}#2}}
 
-% ---------- Entries: {organisation}{location}{role}{dates} ----------
-\newcommand{\cventry}[4]{%
-  \par\addvspace{1.3ex}%
-  {\textbf{#1}\hfill #4\par}\nobreak
-  {\vspace{0.15ex}\small\textit{#3}\hfill{\color{muted}#2}\par}\nobreak
+% ---------- Entries: [logo]{organisation}{location}{role}{dates} ----------
+% The logo (a file in cv/logos/) sits in a column left of the entry text.
+\newlength{\logosize}\setlength{\logosize}{7.6mm}
+\newlength{\logocol}\setlength{\logocol}{10.6mm}
+\newcommand{\cvlogo}[1]{%
+  \raisebox{\dimexpr 0.72em-\logosize\relax}[0pt][0pt]{%
+    \parbox[b][\logosize][c]{\logosize}{\centering
+      \includegraphics[width=\logosize,height=\logosize,keepaspectratio]{#1}}}}
+\newcommand{\cventry}[5][]{%
+  \par\addvspace{1.5ex}%
+  \begingroup\leftskip=\logocol
+  {\noindent\llap{\if\relax\detokenize{#1}\relax\else\cvlogo{#1}\fi\hspace{\dimexpr\logocol-\logosize\relax}}%
+   \textbf{#2}\hfill #5\par}\nobreak
+  {\vspace{0.15ex}\small\textit{#4}\hfill{\color{muted}#3}\par}\nobreak
+  \endgroup
 }
 % One-line entry: {label}{text}
-\newcommand{\cvline}[2]{\par\addvspace{1.3ex}\textbf{#1}\quad #2\par}
+\newcommand{\cvline}[2]{\par\addvspace{1.5ex}{\leftskip=\logocol\textbf{#1}\quad #2\par}}
 
 \newlist{cvitems}{itemize}{1}
 \setlist[cvitems]{label={\color{accent}\tiny\raisebox{0.35ex}{\textbullet}},
   leftmargin=1.1em, labelsep=0.5em, topsep=0.5ex, partopsep=0pt, itemsep=0.25ex, parsep=0pt}
+% Bullets under an entry line up with the entry text, right of the logo column
+\newlist{entryitems}{itemize}{1}
+\setlist[entryitems]{label={\color{accent}\tiny\raisebox{0.35ex}{\textbullet}},
+  leftmargin=\dimexpr\logocol+1.1em\relax, labelsep=0.5em, topsep=0.5ex, partopsep=0pt, itemsep=0.25ex, parsep=0pt}
 
 % ---------- Publications ----------
 \newcounter{pubno}
@@ -122,37 +138,39 @@
 % ======================= Education =======================
 \section{Education}
 
-\cventry{Shenzhen University}{Shenzhen, China}
+\cventry[szu]{Shenzhen University}{Shenzhen, China}
   {M.Sc. in Computer Science and Technology (Recommended Exemption)}{Sept. 2025 -- June 2028}
-\begin{cvitems}
+\begin{entryitems}
   \item Research Interests: LLM post-training, test-time scaling, and text representations
   \item Advisor: \href{https://ylwangy.github.io/}{Yile Wang}
-\end{cvitems}
+\end{entryitems}
 
-\cventry{Fujian Agriculture and Forestry University}{Fuzhou, China}
+\cventry[fafu]{Fujian Agriculture and Forestry University}{Fuzhou, China}
   {B.Sc. in Computer Science and Technology}{Sept. 2021 -- June 2025}
 
 % ======================= Experience =======================
 \section{Experience}
 
-\cventry{Shanghai AI Laboratory}{Shanghai, China}
+\cventry[shlab]{Shanghai AI Laboratory}{Shanghai, China}
   {Research Intern}{Nov. 2026 -- Present}
-\begin{cvitems}
+\begin{entryitems}
   \item Advisor: \href{https://drugd.github.io/KunLiCV.github.io/}{Kun Li}
   \item Research direction: recursive self-improvement (RSI)
-\end{cvitems}
+\end{entryitems}
 
-\cventry{Shenzhen University, Visual Computing Research Center (VCC)}{Shenzhen, China}
+\cventry[vcc]{Shenzhen University, Visual Computing Research Center (VCC)}{Shenzhen, China}
   {Research Intern}{Oct. 2024 -- Aug. 2025}
-\begin{cvitems}
+\begin{entryitems}
   \item Advisor: \href{https://ylwangy.github.io/}{Yile Wang}
   \item Research direction: test-time scaling
-\end{cvitems}
+\end{entryitems}
 
-\cventry{Shenzhen University}{Shenzhen, China}
+\cventry[szu]{Shenzhen University}{Shenzhen, China}
   {Teaching Assistant, Principles of Compilation}{Spring 2025, Spring 2026}
 
-\cvline{Reviewer}{ICLR (2027)}
+% Reviewer entry, hidden for now:
+% \cventry[iclr]{International Conference on Learning Representations (ICLR)}{}
+%   {Reviewer}{2027}
 
 % ======================= Publications =======================
 \section{Publications}

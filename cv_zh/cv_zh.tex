@@ -38,6 +38,8 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{fontawesome5}
+\usepackage{graphicx}
+\graphicspath{{../cv/logos/}}
 
 % ---------- Colors (same palette as the website) ----------
 \definecolor{ink}{HTML}{1F1E1B}     % body text
@@ -78,18 +80,32 @@
 \newcommand{\cvsep}{\hspace{0.9em}{\color{hair}\textbar}\hspace{0.9em}}
 \newcommand{\cvlink}[2]{\href{#1}{\color{ink}#2}}
 
-% ---------- Entries: {organisation}{location}{role}{dates} ----------
-\newcommand{\cventry}[4]{%
-  \par\addvspace{1.3ex}%
-  {\textbf{#1}\hfill #4\par}\nobreak
-  {\vspace{0.15ex}\small\textit{#3}\hfill{\color{muted}#2}\par}\nobreak
+% ---------- Entries: [logo]{organisation}{location}{role}{dates} ----------
+% The logo (a file in cv/logos/) sits in a column left of the entry text.
+\newlength{\logosize}\setlength{\logosize}{7.6mm}
+\newlength{\logocol}\setlength{\logocol}{10.6mm}
+\newcommand{\cvlogo}[1]{%
+  \raisebox{\dimexpr 0.72em-\logosize\relax}[0pt][0pt]{%
+    \parbox[b][\logosize][c]{\logosize}{\centering
+      \includegraphics[width=\logosize,height=\logosize,keepaspectratio]{#1}}}}
+\newcommand{\cventry}[5][]{%
+  \par\addvspace{1.5ex}%
+  \begingroup\leftskip=\logocol
+  {\noindent\llap{\if\relax\detokenize{#1}\relax\else\cvlogo{#1}\fi\hspace{\dimexpr\logocol-\logosize\relax}}%
+   \textbf{#2}\hfill #5\par}\nobreak
+  {\vspace{0.15ex}\small\textit{#4}\hfill{\color{muted}#3}\par}\nobreak
+  \endgroup
 }
 % One-line entry: {label}{text}
-\newcommand{\cvline}[2]{\par\addvspace{1.3ex}\textbf{#1}\quad #2\par}
+\newcommand{\cvline}[2]{\par\addvspace{1.5ex}{\leftskip=\logocol\textbf{#1}\quad #2\par}}
 
 \newlist{cvitems}{itemize}{1}
 \setlist[cvitems]{label={\color{accent}\tiny\raisebox{0.35ex}{\textbullet}},
   leftmargin=1.1em, labelsep=0.5em, topsep=0.5ex, partopsep=0pt, itemsep=0.25ex, parsep=0pt}
+% Bullets under an entry line up with the entry text, right of the logo column
+\newlist{entryitems}{itemize}{1}
+\setlist[entryitems]{label={\color{accent}\tiny\raisebox{0.35ex}{\textbullet}},
+  leftmargin=\dimexpr\logocol+1.1em\relax, labelsep=0.5em, topsep=0.5ex, partopsep=0pt, itemsep=0.25ex, parsep=0pt}
 
 % ---------- Publications ----------
 \newcounter{pubno}
@@ -141,37 +157,39 @@
 % ======================= 教育经历 =======================
 \section{教育经历}
 
-\cventry{深圳大学}{中国，深圳}
+\cventry[szu]{深圳大学}{中国，深圳}
   {计算机科学与技术 硕士（推免）}{2025.09 -- 2028.06}
-\begin{cvitems}
+\begin{entryitems}
   \item 研究方向：大语言模型后训练、测试时拓展与文本表征
   \item 导师：\href{https://ylwangy.github.io/}{王祎乐}
-\end{cvitems}
+\end{entryitems}
 
-\cventry{福建农林大学}{中国，福州}
+\cventry[fafu]{福建农林大学}{中国，福州}
   {计算机科学与技术 工学学士}{2021.09 -- 2025.06}
 
 % ======================= 科研经历 =======================
 \section{科研经历}
 
-\cventry{上海人工智能实验室}{中国，上海}
+\cventry[shlab]{上海人工智能实验室}{中国，上海}
   {科研实习生}{2026.11 -- 至今}
-\begin{cvitems}
+\begin{entryitems}
   \item 导师：\href{https://drugd.github.io/KunLiCV.github.io/}{李坤}
   \item 研究方向：递归自我改进（RSI）
-\end{cvitems}
+\end{entryitems}
 
-\cventry{深圳大学 可视计算研究中心（VCC）}{中国，深圳}
+\cventry[vcc]{深圳大学 可视计算研究中心（VCC）}{中国，深圳}
   {科研实习生}{2024.10 -- 2025.08}
-\begin{cvitems}
+\begin{entryitems}
   \item 导师：\href{https://ylwangy.github.io/}{王祎乐}
   \item 研究方向：测试时拓展
-\end{cvitems}
+\end{entryitems}
 
-\cventry{深圳大学}{中国，深圳}
+\cventry[szu]{深圳大学}{中国，深圳}
   {《编译原理》课程助教}{2025 春季学期、2026 春季学期}
 
-\cvline{审稿人}{ICLR (2027)}
+% Reviewer entry, hidden for now:
+% \cventry[iclr]{国际学习表征会议（ICLR）}{}
+%   {审稿人}{2027}
 
 % ======================= 论文发表 =======================
 \section{论文发表}
