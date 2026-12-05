@@ -33,6 +33,7 @@
   --container: 1120px;
   --gutter: clamp(16px, 4vw, 40px);
   --radius: 14px;
+  --logo-tile: #fffdf8;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
@@ -59,6 +60,9 @@ html.dark-mode {
   --illo-sky: #5d7c99;
   --illo-sand: #4a4337;
   --illo-panel: #2a2824;
+
+  /* Logos keep a light tile so dark brand marks stay legible */
+  --logo-tile: #ebe6db;
 
   color-scheme: dark;
 }
@@ -889,6 +893,28 @@ body.site {
   font-size: 0.92rem;
   color: var(--muted);
   margin-top: 2px;
+}
+
+/* Row with an institution logo beside its text */
+.row__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.row__body > div {
+  min-width: 0;
+}
+
+.row__logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--logo-tile);
+  box-shadow: 0 0 0 1px var(--line);
+  object-fit: contain;
 }
 
 .row__highlight {
