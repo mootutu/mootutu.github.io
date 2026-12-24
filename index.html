@@ -12,7 +12,7 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
       <p class="hero__lede">
         I study how large language models
         <span class="scribble">reason<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 25 2, 55 2, 98 5"/></svg></span>,
-        how they represent meaning, and when we can trust what they say.
+        how they learn from their own answers, and how to tell when they are uncertain.
       </p>
       <p class="hero__meta">
         Master's student at the <a class="text-link" href="https://csse.szu.edu.cn/" target="_blank" rel="noopener">College of Computer Science and Software Engineering, Shenzhen University</a>,
@@ -94,8 +94,8 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
         </svg>
       </div>
       <div class="focus-card__body">
-        <h3>Reasoning &amp; reliability</h3>
-        <p>Self-consistency, reward signals for test-time RL, and uncertainty in multi-step reasoning.</p>
+        <h3>LLM Reasoning &amp; Test-Time Scaling</h3>
+        <p>How can a model use extra computation to compare reasoning paths and estimate uncertainty?</p>
       </div>
     </article>
     <article class="focus-card" data-reveal style="--reveal-delay: 0.08s">
@@ -121,8 +121,8 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
         </svg>
       </div>
       <div class="focus-card__body">
-        <h3>Semantic representation</h3>
-        <p>What LLM hidden states encode about meaning, and how to turn them into better sentence embeddings.</p>
+        <h3>Reinforcement Learning &amp; Self-Improvement</h3>
+        <p>How can models learn from their own predictions when verified answers are scarce?</p>
       </div>
     </article>
     <article class="focus-card" data-reveal style="--reveal-delay: 0.16s">
@@ -146,8 +146,8 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
         </svg>
       </div>
       <div class="focus-card__body">
-        <h3>Memory</h3>
-        <p>Anchoring facts with associative context so models can build and recall long-term memory.</p>
+        <h3>Semantic Representation &amp; Memory</h3>
+        <p>How do models encode meaning and retrieve relevant details from past interactions?</p>
       </div>
     </article>
   </div>
@@ -158,7 +158,7 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
     <div class="section__label">
       <span class="section__index">01</span>
       <h2 class="section__title" id="pub-title">Publications</h2>
-      <p class="section__note"><span><b>*</b> <span class="note-long">equal contribution</span><span class="note-short">equal contrib.</span></span> <span><b>#</b> <span class="note-long">corresponding author</span><span class="note-short">corresponding</span></span></p>
+      <p class="section__note"><span><b>*</b> <span class="note-long">equal contribution</span><span class="note-short">equal contrib.</span></span></p>
       {% include illo/section-papers.html %}
     </div>
     {% include publication-list.html %}
@@ -174,13 +174,13 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
       <h3 class="rows__group">Education</h3>
       <ul class="rows">
         <li class="row" data-reveal>
-          <span class="row__aside">Sep 2025 – Jun 2028</span>
+          <span class="row__aside">Sep 2025 – Jun 2028 (expected)</span>
           <div class="row__body">
             <img class="row__logo" src="/assets/images/logos/szu.png" alt="Shenzhen University logo" width="44" height="44" loading="lazy">
             <div>
               <div class="row__title">M.Sc. in Computer Science and Technology</div>
               <div class="row__detail">College of Computer Science and Software Engineering, Shenzhen University · Shenzhen, China</div>
-              <div class="row__detail">Advisor: <a class="text-link" href="https://ylwangy.github.io/" target="_blank" rel="noopener">Yile Wang</a></div>
+              <div class="row__detail">Admitted by recommendation · Advisor: <a class="text-link" href="https://ylwangy.github.io/" target="_blank" rel="noopener">Yile Wang</a></div>
             </div>
           </div>
         </li>
@@ -191,6 +191,7 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
             <div>
               <div class="row__title">B.Sc. in Computer Science and Technology</div>
               <div class="row__detail">College of Computer and Information, Fujian Agriculture and Forestry University · Fuzhou, China</div>
+              <div class="row__detail">Thesis: <span title="基于排序自洽性的大模型推理方法">Ranked Voting for Self-Consistent Reasoning in Large Language Models</span></div>
               <span class="row__highlight">Overall ranking 1/128 · GPA ranking 3/128</span>
             </div>
           </div>
@@ -238,7 +239,7 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
       </li>
       <li class="row" data-reveal>
         <span class="row__aside">National</span>
-        <div class="row__title">National Scholarship for Undergraduate Students</div>
+        <div class="row__title">National Scholarship for Undergraduate Students (2022–2023)</div>
       </li>
       <li class="row" data-reveal>
         <span class="row__aside">Shenzhen Univ.</span>
@@ -249,17 +250,21 @@ description: "Weiqin Wang — master's student at Shenzhen University working on
         <div class="row__title">First-Class Academic Scholarship for Undergraduate Students</div>
       </li>
       <li class="row" data-reveal>
+        <span class="row__aside">FAFU</span>
+        <div class="row__title">Outstanding Undergraduate Thesis (2025)</div>
+      </li>
+      <li class="row" data-reveal>
         <span class="row__aside">CUMCM</span>
         <div>
-          <div class="row__title">Second Prize</div>
+          <div class="row__title">Second Prize (2023)</div>
           <div class="row__detail">National Undergraduate Mathematical Contest in Modeling</div>
         </div>
       </li>
       <li class="row" data-reveal>
         <span class="row__aside">MCM / ICM</span>
         <div>
-          <div class="row__title">Meritorious Winner</div>
-          <div class="row__detail">Mathematical Contest in Modeling / Interdisciplinary Contest in Modeling, USA</div>
+          <div class="row__title">Meritorious Winner (2023)</div>
+          <div class="row__detail">Interdisciplinary Contest in Modeling, Problem E (Light Pollution)</div>
         </div>
       </li>
     </ul>
