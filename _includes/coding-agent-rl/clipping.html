@@ -1,0 +1,22 @@
+<div class="rl-lab" id="rl-clipping" hidden>
+  <div class="rl-row">
+    <strong>03 · Explore the clipping curve</strong>
+    <button type="button" class="chip" id="rl-reset-clip">Reset to t₂</button>
+  </div>
+  <p>Switch the sign of the advantage and move the probability ratio across 0.8 and 1.2. The vertical axis shows the loss ℓ for one token.</p>
+  <div class="rl-row">
+    <div class="rl-actions">
+      <button type="button" class="chip" data-adv="0.815" aria-pressed="true">A = +0.815</button>
+      <button type="button" class="chip" data-adv="-1.227" aria-pressed="false">A = −1.227</button>
+    </div>
+    <label><input type="checkbox" id="rl-tool"> Tool output · m = 0</label>
+  </div>
+  <svg id="rl-curve" viewBox="0 0 500 204" role="img" aria-label="Clipped and unclipped policy loss versus the probability ratio"></svg>
+  <div class="rl-key"><span>Policy loss</span><span>Unclipped loss</span></div>
+  <div class="rl-ratio">
+    <label for="rl-ratio">Ratio ρ</label>
+    <input type="range" id="rl-ratio" min="0.4" max="1.6" step="0.001" value="1.284">
+    <output for="rl-ratio">1.284</output>
+  </div>
+  <p class="rl-explanation" aria-live="polite"></p>
+</div>

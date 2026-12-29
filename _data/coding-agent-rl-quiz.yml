@@ -1,0 +1,62 @@
+- question: Why evaluate a patch in a fresh environment if it passed in the work sandbox?
+  choices:
+    - To give the same patch a second reward.
+    - To check that the patch works on its own in the specified base environment.
+    - To make the model sample another trajectory.
+  answer: 2
+  explanation: A workspace may contain temporary files or settings. Only the submitted patch carries over to the clean environment.
+  lesson: 3
+
+- question: The model calls Read and receives a file. Which tokens directly contribute to the policy loss?
+  choices:
+    - The generated call and other eligible model outputs.
+    - Only the file contents returned by the tool.
+    - Everything in the next prompt.
+  answer: 1
+  explanation: The model chose the call. The environment supplied the file contents, which can influence later choices.
+  lesson: 5
+
+- question: A summary replaces the original history. How should we keep earlier actions for training?
+  choices:
+    - Append the entire old history to the summary.
+    - Assume the earlier actions had access to the new summary.
+    - Save the old segment with its original prefix and start a new segment with the summary.
+  answer: 3
+  explanation: An action’s probability depends on the prefix available when it was sampled. Compaction changes that prefix.
+  lesson: 5
+
+- question: Run A passes and splits into three samples. What reward and identifier does each carry?
+  choices:
+    - "1 each, all sharing A."
+    - "1/3 each, all sharing A."
+    - "1/3 each, with three separate trajectory identifiers."
+  answer: 2
+  explanation: The rewards sum to 1. The shared identifier lets the trainer reconstruct the denominator for the whole run.
+  lesson: 6
+
+- question: Four successful runs split into three segments each. Four unsuccessful runs split into two each. What is the mean segment reward?
+  choices: ["0.5", "1/3", "0.2"]
+  answer: 3
+  explanation: Twelve segments earn 1/3 each. Dividing the total of 4 by 20 samples gives 0.2. The trajectory success rate is 0.5.
+  lesson: 7
+
+- question: What is the clipped policy loss when A = −1, ρ = 1.4, and m = 1?
+  choices: ["+1.4", "+1.2", "−1.2"]
+  answer: 1
+  explanation: The two objectives are −1.4 and −1.2. Taking the smaller and then negating it gives +1.4. For a negative advantage, the flat region lies below 0.8.
+  lesson: 8
+
+- question: Before averaging the eight trajectories, how much weight does one eligible token in A3 receive?
+  choices: ["1 / 731", "1 / 1,555", "1 / 20"]
+  answer: 2
+  explanation: A1, A2, and A3 share the denominator 412 + 412 + 731 = 1,555. The final average contributes another factor of 1/8.
+  lesson: 9
+
+- question: Does using the PPO clipping formula in GRPO imply that a critic was trained?
+  choices:
+    - Yes, clipping is a learned value model.
+    - Yes, the reference policy is the critic.
+    - No, the clipping objective and the advantage estimator serve different purposes.
+  answer: 3
+  explanation: Here the advantage comes from comparing attempts at the same task. Clipping the objective requires no separate value model.
+  lesson: 11

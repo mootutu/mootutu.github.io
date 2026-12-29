@@ -1,0 +1,41 @@
+<div class="rl-lab" id="rl-advantages" hidden>
+  <div class="rl-row">
+    <strong>02 · Recompute the advantages</strong>
+    <button type="button" class="chip" data-preset="lecture">Reset</button>
+  </div>
+  <p>Toggle a result or change its segment count K. Each row shows the reward and advantage of one segment from that run.</p>
+  <div class="rl-actions">
+    <button type="button" class="chip" data-preset="fail">All fail</button>
+    <button type="button" class="chip" data-preset="negative">Pass with negative advantage</button>
+    <button type="button" class="chip" data-preset="single">One segment each</button>
+  </div>
+  <dl class="rl-stats" aria-live="polite">
+    <div><dt>Samples</dt><dd id="rl-count"></dd></div>
+    <div><dt>Reward</dt><dd id="rl-sum"></dd></div>
+    <div><dt>Mean μ</dt><dd id="rl-mean"></dd></div>
+    <div><dt>Std. dev. σ</dt><dd id="rl-std"></dd></div>
+  </dl>
+  <table aria-label="Per-segment reward and advantage by trajectory">
+    <thead>
+      <tr><th>Run</th><th>Result</th><th>K</th><th>R / K</th><th>Advantage</th><th class="rl-plot">vs. zero</th></tr>
+    </thead>
+    <tbody>
+      {% assign runs = "A,B,C,D,E,F,G,H" | split: "," %}
+      {% for run in runs %}
+      <tr data-run="{{ run }}">
+        <th scope="row">{{ run }}</th>
+        <td><button type="button" class="chip" aria-label="Run {{ run }} passes"></button></td>
+        <td>
+          <select aria-label="Number of segments in run {{ run }}">
+            {% for k in (1..8) %}<option>{{ k }}</option>{% endfor %}
+          </select>
+        </td>
+        <td class="rl-reward"></td>
+        <td class="rl-adv"></td>
+        <td class="rl-plot"><div><i></i></div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="rl-explanation" aria-live="polite"></p>
+</div>

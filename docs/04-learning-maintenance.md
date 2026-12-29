@@ -28,6 +28,9 @@ learning/
 ├── python_guidelines/
 │   ├── python_language_conventions.md
 │   └── python_style_conventions.md
+├── reinforcement-learning.html    # 主题页：topic: reinforcement-learning
+├── reinforcement-learning/
+│   └── coding-agent-rl.md
 ├── paper-reading.html              # 论文阅读库：topic: paper-reading
 └── paper-reading/
     ├── README.md                   # 目录说明（不是笔记）
@@ -194,6 +197,13 @@ $$
 | Minimind Learning | `learning/minimind.html` | `minimind` | `learning/minimind/` |
 | Python Guidelines | `learning/python.html` | `python` | `learning/python_guidelines/` |
 | Paper Reading Library | `learning/paper-reading.html` | `paper-reading` | `learning/paper-reading/` |
+| Reinforcement Learning | `learning/reinforcement-learning.html` | `reinforcement-learning` | `learning/reinforcement-learning/` |
+
+### Coding Agent RL 交互讲义
+
+正文和课件索引在 `learning/reinforcement-learning/coding-agent-rl.md`。章节标题的 `data-start` 和 `slides` 中的 `time` 都按原声的 `MM:SS` 填写。截图文件名把冒号改成连字符，例如 `05:30` 对应 `assets/images/coding-agent-rl/05-30.webp`。原声在 `assets/audio/coding-agent-rl.mp3`。
+
+自测题在 `_data/coding-agent-rl-quiz.yml`，`answer` 从 1 开始计数，`lesson` 对应回看章节。交互组件在 `_includes/coding-agent-rl/`，脚本 `assets/javascripts/coding-agent-rl.js` 仅由这篇笔记加载，样式沿用 `assets/css/site.css`。更换原声或调整章节后，检查时间点、课件跳转和自测回看链接。
 
 ---
 

@@ -1,0 +1,24 @@
+{% assign questions = site.data['coding-agent-rl-quiz'] %}
+<form id="rl-quiz">
+  <div class="rl-row" hidden>
+    <strong id="rl-score" aria-live="polite"></strong>
+    <button type="button" class="chip" id="rl-retry">Try again</button>
+  </div>
+  {% for q in questions %}
+  {% assign number = forloop.index %}
+  <fieldset data-answer="{{ q.answer }}">
+    <legend>{{ number }}. {{ q.question }}</legend>
+    {% for choice in q.choices %}
+    <label>
+      <input type="radio" name="question-{{ number }}" value="{{ forloop.index }}">
+      <span>{{ choice }}</span>
+    </label>
+    {% endfor %}
+    <details>
+      <summary>Check your answer</summary>
+      <p><strong>Answer {{ q.answer }}.</strong> {{ q.explanation }} <a href="#c{{ q.lesson }}">Review lesson {{ q.lesson }}</a></p>
+    </details>
+  </fieldset>
+  {% endfor %}
+  <p id="rl-result" role="status"></p>
+</form>
