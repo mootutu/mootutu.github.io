@@ -14,7 +14,7 @@
   illo: dysem
   title: "DySem: Uncovering Dynamic Semantic Components of Large Language Models for Calculating Semantic Textual Similarity."
   authors: "Kaijie Zheng*, <b>Weiqin Wang*</b>, Yile Wang, and Hui Huang."
-  venue: "To appear in Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (<b>EMNLP</b>), 2026"
+  venue: "In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (<b>EMNLP</b>), 2026"
   links:
     - label: paper
       url: https://aclanthology.org/2026.emnlp-main.2596.pdf
